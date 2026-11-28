@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narada — Privacy Policy</title>
+<meta name="description" content="Narada's privacy policy: it runs on your own computer, collects nothing, has no analytics or accounts, and never sends your files or network anywhere.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #f6f7f9; --card: #ffffff; --ink: #151821; --muted: #5a6172; --line: #e2e5eb;
+    --accent: #0f7b6c; --accent-ink: #ffffff; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #0f1116; --card: #171a22; --ink: #e8eaf0; --muted: #9aa1b2; --line: #272b36;
+      --accent: #4fd1b8; --accent-ink: #0b0d12; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #0f1116; --card: #171a22; --ink: #e8eaf0; --muted: #9aa1b2; --line: #272b36;
+    --accent: #4fd1b8; --accent-ink: #0b0d12; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding-inline: 20px; }
+  header.top { padding-block: 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 20px; color: var(--ink); text-decoration: none; }
+  .mono { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: var(--bg); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  h1 { font-size: clamp(28px, 5vw, 38px); letter-spacing: -0.03em; margin: 18px 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 26px 0 8px; }
+  p, li { color: var(--ink); }
+  a { color: var(--accent); }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  .callout { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+  .callout b { color: var(--ink); }
+  footer { padding-block: 26px 44px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 24px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><span class="mono" aria-hidden="true">TM</span><span>Toggle Minds</span></a>
+    <nav><a href="/narada/">Download</a><a href="/narada/help/">Help</a><a href="https://github.com/ShankarOnline/narada" target="_blank" rel="noopener">Source</a></nav>
+  </header>
+
+  <h1>Narada — Privacy Policy</h1>
+  <p class="sub">Last updated: <span id="date">29 November 2026</span></p>
+
+  <div class="callout">
+    <p style="margin:0"><b>In short:</b> Narada runs entirely on your own computer. It has no accounts, no analytics, no telemetry and no ads. It never sends your files, folder names, network details or anything else to Toggle Minds or any third party. The whole source code is public, so you can verify this yourself.</p>
+  </div>
+
+  <h2>Who we are</h2>
+  <p>Narada is a free, open-source desktop application made by Toggle Minds, a family hobby project. It is not a company and sells nothing.</p>
+
+  <h2>What Narada does on your device</h2>
+  <p>Narada is a file and network explorer. Everything it does happens locally, at your request:</p>
+  <ul>
+    <li><b>Files and drives:</b> it reads the files, folders and disks you choose to browse, to show and open them. Another operating system's drives are opened read-only.</li>
+    <li><b>Your network and tailnet:</b> when you press Scan, Narada looks for devices on your own local network and tailnet so it can list them. This discovery happens on your machine; the results are shown only to you and are not uploaded anywhere.</li>
+    <li><b>Connected phones (phone drop):</b> files move <b>directly between your own devices</b> over your local network. Nothing routes through an external server.</li>
+    <li><b>Terminal, probes and transfers:</b> these run on your machine and connect only to the hosts you point them at (for example an SMB/SFTP server, or a ping/HTTP target you type).</li>
+  </ul>
+
+  <h2>Data we collect</h2>
+  <p><b>None.</b> Narada has no analytics, no crash reporting, no usage tracking, no advertising identifiers and no user accounts. It does not create a profile of you or your devices.</p>
+
+  <h2>Where your settings and credentials live</h2>
+  <ul>
+    <li>Your preferences (theme, view, panel sizes, favourites) are stored in a settings file in your user application-data folder, on your computer.</li>
+    <li>Passwords you enter for network shares (SMB/SFTP) are stored in your operating system's secure keychain / credential store, on your computer. They are not sent to Toggle Minds.</li>
+  </ul>
+
+  <h2>Network connections Narada makes</h2>
+  <p>Narada connects only to devices and servers that you choose — the shares you open, the systems you probe, the phones you pair. It does not "phone home", check in, or contact Toggle Minds. There is no built-in auto-update: you download new versions yourself from this website or GitHub when you want them.</p>
+
+  <h2>Children</h2>
+  <p>Narada is a general-purpose utility, is not directed at children, and collects no data from anyone.</p>
+
+  <h2>Open source and integrity</h2>
+  <p>The complete source code is published under the Apache-2.0 licence at <a href="https://github.com/ShankarOnline/narada" target="_blank" rel="noopener">github.com/ShankarOnline/narada</a>, so anyone can review exactly what Narada does. macOS builds are signed and notarized by Apple.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the updated version will be posted on this page with a new date above.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy? Email <a href="mailto:Shankar@Shankars.Org">Shankar@Shankars.Org</a> or open an issue on GitHub.</p>
+
+  <footer>
+    <span>&copy; <span id="yr">2026</span> Toggle Minds &middot; a family hobby, free for everyone</span>
+    <span><a href="/narada/">Download</a> &middot; <a href="/narada/help/">Help</a> &middot; <a href="https://github.com/ShankarOnline/narada" target="_blank" rel="noopener">Source</a></span>
+  </footer>
+</div>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
