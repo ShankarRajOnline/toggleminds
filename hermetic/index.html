@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hermetic — Toggle Minds</title>
-<meta name="description" content="Hermetic: an API tester where webhooks are part of the test. Catch, wait for, record, replay and verify webhooks, offline. In development.">
+<meta name="description" content="Hermetic: an API tester where webhooks are part of the test. Catch, wait for, record, replay and verify webhooks, offline. Free and open source desktop app and CLI for Windows, macOS, Linux and Raspberry Pi.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   :root {
@@ -45,6 +45,17 @@
   .feat div { min-width: 0; }
   .feat b { display: block; }
   .feat p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .ver { color: var(--muted); font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+  .os { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: var(--card); display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .os h3 { margin: 0; font-size: 18px; }
+  .os .sub { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .btn { display: block; text-align: center; padding: 10px 12px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 650; text-decoration: none; font-size: 14px; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); font-weight: 500; }
+  .btn:hover { filter: brightness(1.07); }
+  .cli { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14px; }
+  .cli b { margin-right: 4px; }
+  .cli a { color: var(--accent); }
   ul.road { margin: 0; padding-left: 20px; max-width: 64ch; }
   ul.road li { margin-bottom: 6px; }
   ul.road .done { color: var(--muted); }
@@ -58,16 +69,51 @@
 <div class="wrap">
   <header>
     <a class="brand" href="/"><span class="mono" aria-hidden="true">TM</span><span>Toggle Minds</span></a>
-    <nav><a href="/#projects">Projects</a></nav>
+    <nav><a href="/#projects">Projects</a><a href="https://github.com/ShankarOnline/api-tester" target="_blank" rel="noopener">Source</a></nav>
   </header>
 
   <div class="hero">
     <img src="/hermetic-logo.svg" alt="">
     <div>
-      <h1>Hermetic <span class="badge">In development</span></h1>
+      <h1>Hermetic <span class="badge">Preview</span></h1>
       <p>An API tester where webhooks are part of the test &mdash; caught, waited for, recorded, replayed and checked, all on your own machine.</p>
     </div>
   </div>
+
+  <section>
+    <h2>Download <span class="ver">&middot; v0.1.0 preview</span></h2>
+    <div class="dl">
+      <div class="os">
+        <h3>Windows</h3>
+        <a class="btn" href="https://github.com/ShankarOnline/api-tester/releases/download/v0.1.0/Hermetic_0.1.0_x64-setup.exe">Installer (.exe)</a>
+        <a class="btn ghost" href="https://github.com/ShankarOnline/api-tester/releases/download/v0.1.0/Hermetic_0.1.0_x64_en-US.msi">.msi package</a>
+      </div>
+      <div class="os">
+        <h3>macOS <span class="sub">Intel &amp; Apple&nbsp;Silicon</span></h3>
+        <a class="btn ghost" href="https://github.com/ShankarOnline/api-tester/releases/tag/v0.1.0">Releases page</a>
+        <p class="note" style="margin:0">The Mac build is on its way (GitHub is short of Mac build machines); it will appear on the releases page.</p>
+      </div>
+      <div class="os">
+        <h3>Linux <span class="sub">x86-64</span></h3>
+        <a class="btn" href="https://github.com/ShankarOnline/api-tester/releases/download/v0.1.0/Hermetic_0.1.0_amd64.AppImage">.AppImage</a>
+        <a class="btn ghost" href="https://github.com/ShankarOnline/api-tester/releases/download/v0.1.0/Hermetic_0.1.0_amd64.deb">.deb</a>
+        <a class="btn ghost" href="https://github.com/ShankarOnline/api-tester/releases/download/v0.1.0/Hermetic-0.1.0-1.x86_64.rpm">.rpm</a>
+      </div>
+      <div class="os">
+        <h3>Raspberry Pi <span class="sub">64-bit &middot; ARM64</span></h3>
+        <a class="btn" href="https://github.com/ShankarOnline/api-tester/releases/download/v0.1.0/Hermetic_0.1.0_aarch64.AppImage">.AppImage</a>
+        <a class="btn ghost" href="https://github.com/ShankarOnline/api-tester/releases/download/v0.1.0/Hermetic_0.1.0_arm64.deb">.deb</a>
+        <a class="btn ghost" href="https://github.com/ShankarOnline/api-tester/releases/download/v0.1.0/Hermetic-0.1.0-1.aarch64.rpm">.rpm</a>
+      </div>
+    </div>
+    <div class="cli">
+      <b>Command-line tool:</b>
+      <a href="https://github.com/ShankarOnline/api-tester/releases/download/v0.1.0/hermetic-cli-v0.1.0-windows-x64.zip">Windows</a> &middot;
+      <a href="https://github.com/ShankarOnline/api-tester/releases/download/v0.1.0/hermetic-cli-v0.1.0-linux-x64.tar.gz">Linux x86-64</a> &middot;
+      <a href="https://github.com/ShankarOnline/api-tester/releases/download/v0.1.0/hermetic-cli-v0.1.0-linux-arm64.tar.gz">Linux ARM64 / Pi</a>
+    </div>
+    <p class="note" style="margin-top:14px">An early preview: file formats may still change. The builds aren't code-signed yet, so the first launch needs one extra step. <b>Windows:</b> at &ldquo;Windows protected your PC&rdquo; choose <b>More info &rarr; Run anyway</b>. <b>macOS:</b> right-click the app and choose <b>Open</b>. <b>Linux/Pi:</b> make the AppImage executable (<code>chmod +x</code>) or install the .deb/.rpm. Everything is on the <a href="https://github.com/ShankarOnline/api-tester/releases" target="_blank" rel="noopener">releases page</a>.</p>
+  </section>
 
   <section>
     <h2>Why</h2>
@@ -100,16 +146,18 @@ signature = { scheme = "stripe", secret_env = "STRIPE_WEBHOOK_SECRET" }</code></
       <div><b>Wait for a webhook</b><p>A test waits for the right one, ignores the rest, and checks its body.</p></div>
       <div><b>Record &amp; replay</b><p>Save real webhooks as files in your repo; replay them to your handler offline.</p></div>
       <div><b>Signatures</b><p>Verify and re-sign Stripe, GitHub and Shopify HMAC signatures.</p></div>
+      <div><b>Desktop app</b><p>Watch webhooks arrive live, inspect headers and body, save them as fixtures and replay them &mdash; re-signed with your test secret if you like.</p></div>
+      <div><b>Run tests in the app</b><p>Add your test files and run them; each result appears as it finishes, with what went wrong.</p></div>
     </div>
-    <p class="note" style="margin-top:14px">Today it is a command-line tool, built reproducibly with Nix, for Linux and Raspberry&nbsp;Pi. It isn't available to download yet; like our other projects, the source code will be shared when it is released.</p>
+    <p class="note" style="margin-top:14px">The desktop app and the command-line tool share one engine, so they behave the same. Hermetic is free and open source (Apache&nbsp;2.0): the <a href="https://github.com/ShankarOnline/api-tester" target="_blank" rel="noopener">source code is on GitHub</a>, and it builds reproducibly with Nix.</p>
   </section>
 
   <section>
     <h2>Coming next</h2>
     <ul class="road">
-      <li>A desktop app, with a live list of webhooks you can inspect, edit and re-send.</li>
       <li>A self-hosted relay on your own Raspberry&nbsp;Pi, so webhooks from services on the internet reach your machine without a third-party relay.</li>
-      <li>Ready-made builds for Linux, Windows, macOS and Raspberry&nbsp;Pi, and the public release.</li>
+      <li>Variables you can set in the app, a Stop button for long test runs, and editing webhooks before you re-send them.</li>
+      <li>Signed builds, and packages you can install with Nix.</li>
     </ul>
   </section>
 
