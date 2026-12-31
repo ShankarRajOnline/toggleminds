@@ -154,12 +154,17 @@ signature = { scheme = "stripe", secret_env = "STRIPE_WEBHOOK_SECRET" }</code></
   </section>
 
   <section>
-    <h2>Coming next</h2>
+    <h2>Roadmap</h2>
+    <p class="lead">Built an hour a day, so the steps are in order, not dated. Hermetic follows Bruno&rsquo;s idea that collections are code &mdash; plain files in your git repo, no accounts, no cloud &mdash; with Bruno&rsquo;s open-source code ported to Rust as its foundation.</p>
     <ul class="road">
-      <li>A self-hosted relay on your own Raspberry&nbsp;Pi, so webhooks from services on the internet reach your machine without a third-party relay.</li>
-      <li>Variables you can set in the app, a Stop button for long test runs, and editing webhooks before you re-send them.</li>
-      <li>Signed Windows builds, and packages you can install with Nix.</li>
+      <li><b>v0.2 &middot; built, release coming soon:</b> a request editor in the app (requests in a sidebar, URL with highlighted variables, query, body, headers, checks, and the response with status, time and size), environments with their own base URL, and pasting a curl command or copying one out.</li>
+      <li><b>v0.3 &middot; next:</b> open Bruno collections as they are &mdash; <code>.bru</code>, OpenCollection YAML, Hermetic TOML and <code>.http</code> files all work &mdash; with folders shown as a tree.</li>
+      <li><b>v0.4:</b> pre- and post-request scripts in a safe sandbox (with a Developer Mode when you need more), and API documentation generated from your requests, as OpenAPI, published with Redocly or Docusaurus.</li>
+      <li><b>On the way to v1.0:</b> an Auth tab; importing from Postman, Insomnia and OpenAPI; test suites and HTML reports; secrets kept out of git; git built into the app; recorded API responses and a mock server; signed Windows builds.</li>
+      <li><b>In your editor:</b> plugins for VS Code, IntelliJ and Eclipse that run the same collections, looking at home in each.</li>
+      <li><b>Later:</b> a self-hosted relay on your own Raspberry&nbsp;Pi, so webhooks from the internet reach your machine without a third-party service; scheduled monitors; quick load runs.</li>
     </ul>
+    <p class="note" style="margin-top:14px">Free and open source for good: no paid edition, no account, no telemetry, secure by design. Read the <a href="https://github.com/ShankarOnline/hermetic/blob/main/PRINCIPLES.md" target="_blank" rel="noopener">principles</a> and the <a href="https://github.com/ShankarOnline/hermetic/blob/main/ROADMAP.md" target="_blank" rel="noopener">full roadmap</a>.</p>
   </section>
 
   <footer>
