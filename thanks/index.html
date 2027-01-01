@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanks &middot; Toggle Minds</title>
+<meta name="description" content="Everyone whose work and ideas Toggle Minds builds on: Bruno, Postman, Rust, Nix, Bun, Bazel, the FSF, OWASP, the Open Source Initiative and many more, with links to learn from each.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #151821; --muted: #5a6172; --line: #e2e5eb;
+    --accent: #0f7b6c; --pm: #4B3FB0; --pm-tint: #ECEAFB;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1116; --card: #171a22; --ink: #e8eaf0; --muted: #9aa1b2; --line: #272b36;
+      --accent: #4fd1b8; --pm: #8C82F2; --pm-tint: #2A2650; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding-inline: 20px; }
+  header { padding-block: 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 20px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  .mono { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: var(--bg); display: grid; place-items: center;
+    font-weight: 800; font-size: 15px; letter-spacing: -0.03em; }
+  nav { white-space: nowrap; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .hero { padding-block: 36px 28px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 14px; text-wrap: balance; }
+  .hero p { color: var(--muted); max-width: 60ch; margin: 0; font-size: 19px; }
+  section { padding-block: 26px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 14px; font-weight: 700; }
+  .cards { display: grid; gap: 16px; }
+  .card { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: start; background: var(--card);
+    border: 1px solid var(--line); border-radius: 18px; padding: 22px; text-decoration: none; color: inherit;
+    transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .card.pm:hover { border-color: var(--pm); }
+  .card img, .card .icon { width: 72px; height: 72px; border-radius: 16px; }
+  .card .icon { background: var(--bg); border: 1px solid var(--line); color: var(--accent); display: grid; place-items: center; }
+  .card h3 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.02em; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .badge { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--pm);
+    background: var(--pm-tint); border-radius: 999px; padding: 3px 10px; }
+  .card p { margin: 0 0 10px; color: var(--muted); }
+  .go { color: var(--accent); font-weight: 650; }
+  .why { margin: 0; color: var(--muted); max-width: 62ch; }
+  .card.pm .go { color: var(--pm); }
+  .badge.tm { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  footer { padding-block: 34px 44px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  footer a { color: var(--muted); }
+  @media (max-width: 720px) {
+    nav a { margin-left: 12px; font-size: 14px; }
+    .card { grid-template-columns: 56px 1fr; padding: 18px; }
+    .card img, .card .icon { width: 56px; height: 56px; border-radius: 13px; }
+  }
+
+  .toc { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 18px 0 0; font-size: 15px; }
+  .toc a, .credits a { color: var(--accent); }
+  .credits { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+  .credits li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  .credits .name { display: block; font-weight: 700; font-size: 18px; text-decoration: none; }
+  .credits .name:hover { text-decoration: underline; }
+  .credits .what { display: block; color: var(--ink); }
+  .credits .learn { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
+  .credits .learn::before { content: "Learn: "; }
+  .why { max-width: 70ch; }
+  .why a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><span class="mono" aria-hidden="true">TM</span><span>Toggle Minds</span></a>
+    <nav><a href="/#projects">Projects</a><a href="/#open-source">Open source</a><a href="/thanks/" aria-current="page">Thanks</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>Nothing here is ours alone.</h1>
+    <p>Every tool we make stands on other people's work: their code, their file formats, their ideas, and the patient writing that taught us. This page names them. If you are a student wondering how open source gets built, follow these links: each one is a place to learn, free.</p>
+    <div class="toc"><a href="#ideas-we-build-on">Ideas we build on</a><a href="#api-tools-that-shaped-hermetic">API tools that shaped Hermetic</a><a href="#languages-and-frameworks">Languages and frameworks</a><a href="#rust-libraries-we-lean-on">Rust libraries we lean on</a><a href="#building-and-shipping">Building and shipping</a></div>
+  </div>
+
+  <section id="ideas-we-build-on">
+    <h2>Ideas we build on</h2>
+    <p class="why">The rules and the thinking. Read these before any code: they explain why open source works at all.</p>
+    <ul class="credits">
+      <li><a class="name" href="https://opensource.org/" rel="noopener">Open Source Initiative</a><span class="what">Keeps the Open Source Definition: ten tests a licence must pass. We check our licences against it.</span><span class="learn"><a href="https://opensource.org/osd" rel="noopener">The Open Source Definition</a></span></li>
+      <li><a class="name" href="https://www.fsf.org/" rel="noopener">Free Software Foundation and GNU</a><span class="what">The four freedoms: to run, study, share and improve a program. They wrote the GNU GPL, the licence ToggleMail uses.</span><span class="learn"><a href="https://www.gnu.org/philosophy/free-sw.html" rel="noopener">What is free software?</a> &middot; <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">The GNU GPL</a></span></li>
+      <li><a class="name" href="https://www.apache.org/" rel="noopener">Apache Software Foundation</a><span class="what">Wrote the Apache License 2.0, which Hermetic and Narada use, and showed how a community can run a project in the open.</span><span class="learn"><a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache License 2.0</a> &middot; <a href="https://www.apache.org/theapacheway/" rel="noopener">The Apache Way</a></span></li>
+      <li><a class="name" href="https://owasp.org/" rel="noopener">OWASP</a><span class="what">Free, practical guidance on writing secure software. Hermetic&#x27;s security principles follow it, and its bills of materials use OWASP&#x27;s CycloneDX format.</span><span class="learn"><a href="https://cheatsheetseries.owasp.org/" rel="noopener">Cheat Sheet Series</a> &middot; <a href="https://cyclonedx.org/" rel="noopener">CycloneDX</a></span></li>
+      <li><a class="name" href="https://semver.org/" rel="noopener">Semantic Versioning</a><span class="what">What a version number promises. Hermetic&#x27;s promise not to break your files within 1.x comes from here.</span></li>
+    </ul>
+  </section>
+  <section id="api-tools-that-shaped-hermetic">
+    <h2>API tools that shaped Hermetic</h2>
+    <p class="why">Hermetic exists because these came first. Some gave us code, some gave us file formats, all of them gave us ideas.</p>
+    <ul class="credits">
+      <li><a class="name" href="https://www.usebruno.com/" rel="noopener">Bruno</a><span class="what">The idea that collections are plain files in your git repository, with no account. Hermetic reads and writes Bruno&#x27;s formats, and parts of Hermetic are Bruno&#x27;s code (MIT licence) ported to Rust, with its copyright notice kept.</span><span class="learn"><a href="https://github.com/usebruno/bruno" rel="noopener">Bruno&#x27;s source</a> &middot; <a href="https://github.com/ShankarOnline/hermetic/blob/main/THIRD_PARTY.md" rel="noopener">What we ported</a></span></li>
+      <li><a class="name" href="https://www.postman.com/" rel="noopener">Postman</a><span class="what">Made API testing something everyone does, and set the vocabulary: collections, environments, tests. Hermetic imports Postman collections and understands the pm script API.</span><span class="learn"><a href="https://learning.postman.com/" rel="noopener">Postman Learning Center</a></span></li>
+      <li><a class="name" href="https://github.com/Huachao/vscode-restclient" rel="noopener">REST Client for VS Code</a><span class="what">By Huachao Mao. The .http file: a request written as plain text. Hermetic&#x27;s .http reader follows its parser (MIT licence, credited in our notices).</span></li>
+      <li><a class="name" href="https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html" rel="noopener">JetBrains HTTP Client</a><span class="what">Its flavour of .http files, environment files and response scripts, which Hermetic also reads.</span></li>
+      <li><a class="name" href="https://hoppscotch.io/" rel="noopener">Insomnia and Hoppscotch</a><span class="what">Two more open API clients whose collections Hermetic imports, so nobody is locked in anywhere.</span><span class="learn"><a href="https://insomnia.rest/" rel="noopener">Insomnia</a> &middot; <a href="https://github.com/hoppscotch/hoppscotch" rel="noopener">Hoppscotch&#x27;s source</a></span></li>
+      <li><a class="name" href="https://www.openapis.org/" rel="noopener">OpenAPI and Swagger</a><span class="what">The open standard for describing an API, which began as Swagger. Hermetic imports OpenAPI descriptions, mocks an API from one, and writes one from your tests.</span><span class="learn"><a href="https://spec.openapis.org/oas/latest.html" rel="noopener">The specification</a> &middot; <a href="https://swagger.io/" rel="noopener">Swagger&#x27;s tools</a></span></li>
+      <li><a class="name" href="https://redocly.com/" rel="noopener">Redocly and Redoc</a><span class="what">Turns an OpenAPI file into a readable page. Hermetic&#x27;s API docs open in Redoc and can be checked with Redocly&#x27;s CLI.</span><span class="learn"><a href="https://github.com/Redocly/redoc" rel="noopener">Redoc&#x27;s source</a></span></li>
+      <li><a class="name" href="https://docusaurus.io/" rel="noopener">Docusaurus</a><span class="what">Documentation sites from Markdown, by Meta&#x27;s open source team. The API docs Hermetic writes drop into a Docusaurus site.</span><span class="learn"><a href="https://github.com/PaloAltoNetworks/docusaurus-openapi-docs" rel="noopener">OpenAPI plugin</a></span></li>
+      <li><a class="name" href="https://curl.se/" rel="noopener">curl</a><span class="what">Daniel Stenberg&#x27;s tool is how the world writes down an HTTP request. Hermetic imports and exports curl commands.</span><span class="learn"><a href="https://everything.curl.dev/" rel="noopener">Everything curl (free book)</a></span></li>
+    </ul>
+  </section>
+  <section id="languages-and-frameworks">
+    <h2>Languages and frameworks</h2>
+    <p class="why">What the programs are written in. Every one of these is free to use and has free learning material.</p>
+    <ul class="credits">
+      <li><a class="name" href="https://www.rust-lang.org/" rel="noopener">Rust</a><span class="what">The language of Hermetic, Narada and ToggleMail: fast, and safe with memory by design.</span><span class="learn"><a href="https://doc.rust-lang.org/book/" rel="noopener">The Rust Book (free)</a> &middot; <a href="https://doc.rust-lang.org/rust-by-example/" rel="noopener">Rust by Example</a> &middot; <a href="https://github.com/rust-lang/rustlings" rel="noopener">Rustlings exercises</a></span></li>
+      <li><a class="name" href="https://tauri.app/" rel="noopener">Tauri</a><span class="what">Desktop apps with a Rust core and a web page for the interface, using the system&#x27;s own web view. All three of our desktop apps are Tauri apps.</span><span class="learn"><a href="https://tauri.app/start/" rel="noopener">Tauri&#x27;s guides</a></span></li>
+      <li><a class="name" href="https://svelte.dev/" rel="noopener">Svelte, TypeScript and Vite</a><span class="what">Hermetic&#x27;s interface: Svelte for the page, TypeScript for checked JavaScript, Vite to build it.</span><span class="learn"><a href="https://svelte.dev/tutorial" rel="noopener">Svelte tutorial</a> &middot; <a href="https://www.typescriptlang.org/docs/handbook/intro.html" rel="noopener">TypeScript handbook</a> &middot; <a href="https://vite.dev/" rel="noopener">Vite</a></span></li>
+      <li><a class="name" href="https://bun.sh/" rel="noopener">Bun</a><span class="what">A fast JavaScript runtime and package manager. Hermetic uses it in place of npm.</span></li>
+      <li><a class="name" href="https://codemirror.net/" rel="noopener">CodeMirror</a><span class="what">Marijn Haverbeke&#x27;s code editor for the web: the editor inside Hermetic.</span></li>
+      <li><a class="name" href="https://github.com/quickjs-ng/quickjs" rel="noopener">QuickJS-NG</a><span class="what">A small JavaScript engine, from Fabrice Bellard&#x27;s QuickJS. It runs the scripts in Hermetic&#x27;s tests, in a sandbox, through the rquickjs crate.</span><span class="learn"><a href="https://github.com/DelSkayn/rquickjs" rel="noopener">rquickjs</a></span></li>
+      <li><a class="name" href="https://go.dev/" rel="noopener">Go, Node.js and React</a><span class="what">PhoneMail&#x27;s mail service is Go, its API is Node.js and its web app is React.</span><span class="learn"><a href="https://go.dev/tour/" rel="noopener">A Tour of Go</a> &middot; <a href="https://nodejs.org/" rel="noopener">Node.js</a> &middot; <a href="https://react.dev/learn" rel="noopener">React&#x27;s tutorial</a></span></li>
+      <li><a class="name" href="https://www.postgresql.org/" rel="noopener">PostgreSQL, Postfix and nginx</a><span class="what">The database, mail server and web server under PhoneMail: decades of careful open source work.</span><span class="learn"><a href="https://www.postgresql.org/docs/current/tutorial.html" rel="noopener">PostgreSQL tutorial</a> &middot; <a href="https://www.postfix.org/" rel="noopener">Postfix</a> &middot; <a href="https://nginx.org/" rel="noopener">nginx</a></span></li>
+    </ul>
+  </section>
+  <section id="rust-libraries-we-lean-on">
+    <h2>Rust libraries we lean on</h2>
+    <p class="why">Small pieces, written and maintained by people who mostly never get thanked. Reading their source is one of the best ways to learn Rust.</p>
+    <ul class="credits">
+      <li><a class="name" href="https://tokio.rs/" rel="noopener">Tokio, axum and hyper</a><span class="what">Asynchronous Rust, and a web server on top of it. Hermetic&#x27;s webhook catcher and mock server, and Narada&#x27;s phone drop, are axum.</span><span class="learn"><a href="https://tokio.rs/tokio/tutorial" rel="noopener">Tokio tutorial</a></span></li>
+      <li><a class="name" href="https://serde.rs/" rel="noopener">Serde</a><span class="what">Reading and writing JSON, TOML and YAML in Rust. Everything we build uses it.</span></li>
+      <li><a class="name" href="https://github.com/seanmonstar/reqwest" rel="noopener">reqwest and rustls</a><span class="what">The HTTP client that sends Hermetic&#x27;s requests, and TLS written in Rust.</span><span class="learn"><a href="https://github.com/rustls/rustls" rel="noopener">rustls</a></span></li>
+      <li><a class="name" href="https://github.com/clap-rs/clap" rel="noopener">clap</a><span class="what">Command-line arguments and help text: the hermetic command.</span></li>
+      <li><a class="name" href="https://github.com/toml-rs/toml" rel="noopener">toml, toml_edit and pulldown-cmark</a><span class="what">TOML files read and edited without losing your comments, and the Markdown reader behind Hermetic&#x27;s built-in handbook.</span><span class="learn"><a href="https://github.com/pulldown-cmark/pulldown-cmark" rel="noopener">pulldown-cmark</a></span></li>
+      <li><a class="name" href="https://github.com/stalwartlabs/mail-parser" rel="noopener">async-imap, lettre, mail-parser and ammonia</a><span class="what">ToggleMail&#x27;s mail: fetching it, sending it, reading it, and cleaning the HTML in it.</span><span class="learn"><a href="https://lettre.rs/" rel="noopener">lettre</a> &middot; <a href="https://github.com/async-email/async-imap" rel="noopener">async-imap</a> &middot; <a href="https://github.com/rust-ammonia/ammonia" rel="noopener">ammonia</a></span></li>
+      <li><a class="name" href="https://github.com/Eugeny/russh" rel="noopener">russh, mdns-sd, ext4-view and ntfs</a><span class="what">Narada&#x27;s reach: SSH and SFTP, finding devices on the network, and reading Linux and Windows disks without changing them.</span><span class="learn"><a href="https://github.com/keepsimple1/mdns-sd" rel="noopener">mdns-sd</a> &middot; <a href="https://github.com/nicholasbishop/ext4-view-rs" rel="noopener">ext4-view</a> &middot; <a href="https://github.com/ColinFinck/ntfs" rel="noopener">ntfs</a></span></li>
+    </ul>
+  </section>
+  <section id="building-and-shipping">
+    <h2>Building and shipping</h2>
+    <p class="why">How source code becomes something you can trust and install.</p>
+    <ul class="credits">
+      <li><a class="name" href="https://nixos.org/" rel="noopener">Nix and NixOS</a><span class="what">Builds that give the same result on every machine, from pinned inputs, with no network. Flakes pin those inputs in one file. Hermetic builds this way, and the name owes something to it.</span><span class="learn"><a href="https://nix.dev/" rel="noopener">nix.dev</a> &middot; <a href="https://zero-to-nix.com/" rel="noopener">Zero to Nix</a> &middot; <a href="https://nix.dev/concepts/flakes" rel="noopener">Flakes</a></span></li>
+      <li><a class="name" href="https://github.com/ipetkov/crane" rel="noopener">crane and bun2nix</a><span class="what">Nix builds for Rust projects (crane, by Ivan Petkov) and for Bun&#x27;s packages (bun2nix).</span><span class="learn"><a href="https://github.com/nix-community/bun2nix" rel="noopener">bun2nix</a></span></li>
+      <li><a class="name" href="https://bazel.build/" rel="noopener">Bazel</a><span class="what">Google&#x27;s build system made hermetic builds a word people use. We chose Nix, but the idea that a build must not depend on the machine it runs on is one Bazel taught many of us.</span><span class="learn"><a href="https://bazel.build/basics/hermeticity" rel="noopener">Hermeticity, explained</a></span></li>
+      <li><a class="name" href="https://git-scm.com/" rel="noopener">Git</a><span class="what">Everything we make lives in git, and Hermetic treats your tests as code in git too.</span><span class="learn"><a href="https://git-scm.com/book/en/v2" rel="noopener">Pro Git (free book)</a></span></li>
+      <li><a class="name" href="https://docs.github.com/en/actions" rel="noopener">GitHub, Actions and Sigstore</a><span class="what">Free hosting and build machines for open source. Every Hermetic download carries an attestation signed through Sigstore.</span><span class="learn"><a href="https://www.sigstore.dev/" rel="noopener">Sigstore</a> &middot; <a href="https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations" rel="noopener">Artifact attestations</a></span></li>
+      <li><a class="name" href="https://github.com/EmbarkStudios/cargo-deny" rel="noopener">cargo-deny</a><span class="what">By Embark Studios. Checks every dependency for known vulnerabilities and for its licence, on every change.</span><span class="learn"><a href="https://rustsec.org/" rel="noopener">RustSec advisory database</a></span></li>
+      <li><a class="name" href="https://signpath.org/" rel="noopener">SignPath Foundation</a><span class="what">Free code signing for open source projects. Hermetic is applying.</span></li>
+      <li><a class="name" href="https://www.docker.com/" rel="noopener">Docker and Playwright</a><span class="what">PhoneMail runs in Docker Compose on a small home server, and is tested in real browsers with Playwright.</span><span class="learn"><a href="https://playwright.dev/" rel="noopener">Playwright</a></span></li>
+      <li><a class="name" href="https://tailscale.com/" rel="noopener">Tailscale and Raspberry Pi</a><span class="what">Our home servers are Raspberry Pis, reached over Tailscale. Everything we build has to run well on one.</span><span class="learn"><a href="https://www.raspberrypi.com/" rel="noopener">Raspberry Pi</a></span></li>
+    </ul>
+  </section>
+
+  <section id="how">
+    <h2>How we build, and how you can</h2>
+    <p class="why">Pick a small tool you wish existed. Read how others solved it, and say so when you borrow: keep their licence and copyright notice with their code, as we do in each project's third-party notices. Put your work in git from the first day, write tests, and share it under a licence the Open Source Initiative approves. Much of our code is written with an AI assistant (Anthropic's Claude) under our direction; the ideas, the choices and the responsibility stay with people.</p>
+    <p class="why" style="margin-top:12px">Our source: <a href="https://github.com/ShankarOnline/hermetic">Hermetic</a> &middot; <a href="https://github.com/ShankarOnline/narada">Narada</a> &middot; <a href="https://github.com/ShankarOnline/togglemail">ToggleMail</a> &middot; <a href="https://jaiaditya.org/">PhoneMail</a>.</p>
+    <p class="why" style="margin-top:12px">Have we missed someone, or described your work wrongly? <a href="https://github.com/ShankarOnline/hermetic/issues/new">Tell us</a> and we will put it right. The names above belong to their owners; listing them is our thanks, not a claim that they endorse us.</p>
+  </section>
+
+  <footer>
+    <span>&copy; <span id="yr">2027</span> Toggle Minds &middot; a family hobby, free for everyone</span>
+    <span><a href="/">Home</a> &middot; <a href="/togglemail/">ToggleMail</a> &middot; <a href="/narada/">Narada</a> &middot; <a href="/hermetic/">Hermetic</a></span>
+  </footer>
+</div>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
